@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-234735-327F-KnutsonFiniteSubindex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $x\\in R$, let $\\mathcal{K}_r(x)$ be the nonnegative integer $m$ with $Rx\\cap\\mathbb{Z}r=m\\mathbb{Z}r$. For a finite subset $S\\subseteq R$, put $S(x)=\\{s\\in S:sx\\in\\mathbb{Z}r\\}$. Define $\\mathcal{K}_r^S(x)$ to be the nonnegative greatest common divisor of the integers $m$ with $sx=mr$ for some $s\\in S(x)$, with $\\mathcal{K}_r^S(x)=\\infty$ if $S(x)=\\varnothing$. The greatest common divisor of a nonempty collection consisting only of zeros is zero.\n\nFor every such choice of $R,\\alpha,r$, does there exist a finite subset $S\\subseteq R$ such that $\\mathcal{K}_r(x)=\\mathcal{K}_r^S(x)$ for every $x\\in R$?",
+          "title": "Finite subsets for the Knutson index (Johnston–Martín Duro–Rumynin, Question 2.5)",
+          "value": "A finite set of multipliers that works for every element would compute every Knutson index in the ring by taking a greatest common divisor over that set."
+        },
+        "zh": {
+          "statement": "对 $x\\in R$，其 Knutson 指数 $\\mathcal{K}_r(x)$ 是满足 $Rx\\cap\\mathbb{Z}r=m\\mathbb{Z}r$ 的非负整数 $m$。给定有限子集 $S\\subseteq R$，令 $S(x)=\\{s\\in S:sx\\in\\mathbb{Z}r\\}$。Knutson $S$-子指数 $\\mathcal{K}_r^S(x)$ 是所有满足 $sx=mr$（其中 $s\\in S(x)$）的整数 $m$ 的非负最大公因数。若 $S(x)=\\varnothing$，规定 $\\mathcal{K}_r^S(x)=\\infty$。非空且全由零组成的集合的最大公因数为零。\n\n对每一组这样的 $R,\\alpha,r$，是否存在一个有限子集 $S\\subseteq R$，使得对所有 $x\\in R$ 都有 $\\mathcal{K}_r(x)=\\mathcal{K}_r^S(x)$？",
+          "title": "Knutson 指数的有限集问题（Johnston、Martín Duro、Rumynin，第 2.5 问）",
+          "value": "若同一有限集中的乘子适用于环的每个元素，则每个元素的 Knutson 指数都可通过对该有限集给出的系数取最大公因数求得。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dylan Johnston",
+          "Diego Martín Duro",
+          "Dmitriy Rumynin"
+        ],
+        "locator": "Section 2, Question 2.5 (p. 3). The hypotheses and Definition 2.1 are on p. 2. Definition 2.2 and the reduced-ring case in Proposition 2.6 are on p. 3.",
+        "path": "README.md",
+        "prior_credit": "Johnston, Martín Duro and Rumynin pose the general question and prove the reduced-ring case in Proposition 2.6. TrureTuring refutes the general statement in D5.S3.HomologicalAlgebra.KnutsonFiniteSubindexRefutation.result at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+        "revision": "26cb065c47deabf035660af9f774c531f5b9961d",
+        "sha256": "6ada59c9dc48fca6b3c9ab9d5350ce0efb0888f0ca065a26bfd04f88b2192daa"
+      },
+      "state": "preparing",
+      "target_digest": "ec34ef1bc32c77f93ff760baf11a046a7dcf23782f5ece33ee7a04d7c3caf2a2"
+    }
+  }
 }

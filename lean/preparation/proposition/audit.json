@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifiers include reduced and nonreduced rings. A ring with no unital map to ℤ has no choices of α in the quantified family.",
+      "clause": "ring-and-dimension",
+      "conclusion": "The resulting assertion applies to each ring and map with an eligible r and asks for a finite set of ring elements within that same ring.",
+      "definitions": "CommRing supplies a unital commutative ring, Algebra.FiniteType ℤ R means finite generation as an integer algebra, and R →+* ℤ is a unital ring homomorphism.",
+      "dependencies": "The Mathlib finite-type import supplies the algebraic classes and the canonical integer algebra on a commutative ring.",
+      "hypotheses": "Section 2 opens with a finitely generated commutative ring equipped with a ring homomorphism to the integers. The next clause imposes regularity on r.",
+      "nonvacuity": "The integers with the identity homomorphism and r equal to one satisfy these ring, map and regularity hypotheses.",
+      "quantifiers": "The outer universal binders range over the ring R, the dimension homomorphism α and the element r before the finite subset is chosen.",
+      "scope_and_credit": "The ring and dimension conventions come from Johnston, Martín Duro and Rumynin, Section 2, page 2. The ring is finitely generated in the sense of that opening sentence, as distinguished from the explicit module hypothesis in Corollary 2.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonzero dimension makes r have infinite additive order. Applying α to an integer multiple of r gives the same integer multiple of α(r).",
+      "clause": "regular-element",
+      "conclusion": "The conjunction of nonzero dimension and the universally quantified product identity is the full antecedent of the finite-set assertion.",
+      "definitions": "Regularity relative to α means α of r is nonzero and multiplication by r acts as integer scaling by α of the other factor.",
+      "dependencies": "Lean integer scalar multiplication on the additive group of R represents the integer multiples used in Section 2.",
+      "hypotheses": "The regularity predicate uses the dimension map as a unital ring homomorphism and applies to r in the same commutative ring.",
+      "nonvacuity": "For the integer ring with the identity map, r equal to one satisfies both conjuncts for every multiplier.",
+      "quantifiers": "For each already chosen R, α and r, the predicate requires the product identity for every y in R. Lean uses x as the bound variable of that identity.",
+      "scope_and_credit": "The relative notion of regularity is stated by the paper authors in the paragraph preceding Definition 2.1 on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When no positive coefficient occurs the subgroup is zero and sInf of the empty set of naturals is zero. This applies in particular to x equal to zero.",
+      "clause": "ordinary-index",
+      "conclusion": "The natural-valued sInf of the positive feasible coefficients represents precisely the nonnegative m satisfying the principal-ideal intersection formula.",
+      "definitions": "The coefficients whose multiples of r belong to the principal ideal Rx form a subgroup of ℤ. Its nonnegative generator equals the least positive coefficient when one exists.",
+      "dependencies": "This definition uses the order infimum on naturals and integer scalar multiplication. The subgroup interpretation uses closure under additive inverses.",
+      "hypotheses": "The unital ring and α(r) ≠ 0 ensure that the map m ↦ m • r identifies ℤ with ℤr and the generator determines the ordinary index uniquely.",
+      "nonvacuity": "At x equal to the multiplicative unit, y equal to r witnesses coefficient one, so the positive coefficient set can be nonempty.",
+      "quantifiers": "For every x in the ring, Lean tests each positive natural m for existence of a ring multiplier y with product y times x equal to m times r.",
+      "scope_and_credit": "Definition 2.1 on page 2 defines the ordinary index of an element. Question 2.5 compares elementwise indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The filter can be empty, including when S is empty. A candidate with zero product is retained using the witness zero.",
+      "clause": "eligible-multipliers",
+      "conclusion": "The filtered Finset is the set S(x) in Definition 2.2, so only its members contribute integers to the subindex computation.",
+      "definitions": "The filter first restricts to members of S and retains each s with a product in ℤr. The witness equation is the exact membership condition for ℤr.",
+      "dependencies": "Finset.filter restricts to members and uses a classical decision procedure for integer-multiple membership.",
+      "hypotheses": "The chosen S is a finite subset of the same ring and x is a ring element. The witness m has integer type and may have either sign or be zero.",
+      "nonvacuity": "If S contains the zero element, zero belongs to S(x) for each x by zero multiplication.",
+      "quantifiers": "For each x and each candidate s of the selected finite S, the condition is existence of an integer m such that s times x equals m times r.",
+      "scope_and_credit": "The paper authors define S(x) on page 3 in Definition 2.2. Question 2.5 restricts the candidate S to a finite subset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The gcd of an eligible collection consisting wholly of zero coefficients is zero. If eligibility is empty the result is infinity. Repeated absolute values have the same gcd.",
+      "clause": "subindex",
+      "conclusion": "The nonempty branch yields the natural gcd as an extended natural. The empty branch gives the infinity specified by Definition 2.2.",
+      "definitions": "Applying α shows that any two coefficients for one eligible s coincide because α(r) is nonzero. eligibleIndex selects that coefficient and natAbs lets Finset.gcd take their nonnegative gcd.",
+      "dependencies": "The subindex combines eligible, eligibleIndex, Int.natAbs and Finset.gcd, with the top element of the extended naturals for emptiness.",
+      "hypotheses": "The use of choice for the coefficient is justified on S(x) by the witness equation and infinite additive order of r under the regularity hypothesis.",
+      "nonvacuity": "Taking S to be the singleton containing r and x to be one yields the unique coefficient one and a finite subindex equal to one.",
+      "quantifiers": "For each fixed S and x, the contributing integers arise from all s in the eligible subset. Each eligible s determines a unique integer m.",
+      "scope_and_credit": "Definition 2.2 on page 3 specifies the gcd and its explicit empty convention. The frozen all-zero case follows from the gcd definition itself.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All x includes zero and elements of dimension zero. A globally valid S must also give a finite subindex for every x because the ordinary index is a natural.",
+      "clause": "finite-set-equality",
+      "conclusion": "The frozen proposition is the affirmative equality for every x using the fixed S. The pinned TrureTuring declaration proves the negation of that very proposition.",
+      "definitions": "A Finset represents a finite subset of R. The ordinary index is embedded in ℕ∞ to compare with the extended-valued subindex.",
+      "dependencies": "This target uses the frozen regularity and index definitions. The external theorem is a later proof submission dependency, with the target defined using Mathlib alone.",
+      "hypotheses": "The ring, map and regularity assumptions from the previous clauses govern the assertion. Reducedness is the extra hypothesis of the separately credited Proposition 2.6.",
+      "nonvacuity": "The hypotheses have an instance in ℤ with the identity map and r equal to one, and an empty S fails at the element one by the infinity convention.",
+      "quantifiers": "For each admissible R, α and r, there exists one finite S such that the subsequent universal quantifier covers every x in that ring.",
+      "scope_and_credit": "The three paper authors pose the general Question 2.5 on page 3 and prove the reduced case in Proposition 2.6. TrureTuring supplies the general refutation at the pinned commit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e9249af099872154568a6ea9dc52130abcdda8e47a10fe892776beb70cd1f115",
+  "repository": "lean4human/L4H-20261209-234735-327F-KnutsonFiniteSubindex",
+  "reviewer_operation": "site-review-PElH0ye-T2yVVEQ20XuHmGobAcW9WCrsJDo5cztBe9Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 2 on pages 2 and 3 provides the ambient ring and dimension map, regularity, the element index in Definition 2.1, and the eligibility and gcd conventions of Definition 2.2. Question 2.5 binds one finite subset before the universal element and requires equality as in the frozen README and Lean. The separate ring-wide index and the reduced-ring theorem have their own scope.",
+  "source_digest": "6ada59c9dc48fca6b3c9ab9d5350ce0efb0888f0ca065a26bfd04f88b2192daa",
+  "target_id": "proposition"
+}

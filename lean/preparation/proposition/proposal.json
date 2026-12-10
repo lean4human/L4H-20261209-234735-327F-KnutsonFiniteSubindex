@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $R$ be a finitely generated commutative $\\mathbb{Z}$-algebra with a dimension homomorphism $\\alpha\\colon R\\to\\mathbb{Z}$, meaning a unital ring homomorphism.",
+      "id": "ring-and-dimension",
+      "lean_fragment": "∀ (R : Type) [CommRing R] [Algebra.FiniteType ℤ R] (α : R →+* ℤ) (r : R),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $r\\in R$ be regular for $\\alpha$, so $\\alpha(r)\\ne 0$ and $yr=\\alpha(y)r$ for every $y\\in R$.",
+      "id": "regular-element",
+      "lean_fragment": "α r ≠ 0 ∧ ∀ x : R, x * r = α x • r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $x\\in R$, let $\\mathcal{K}_r(x)$ be the nonnegative integer $m$ with $Rx\\cap\\mathbb{Z}r=m\\mathbb{Z}r$.",
+      "id": "ordinary-index",
+      "lean_fragment": "sInf {m : ℕ | 0 < m ∧ ∃ y : R, y * x = (m : ℤ) • r}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite subset $S\\subseteq R$, put $S(x)=\\{s\\in S:sx\\in\\mathbb{Z}r\\}$.",
+      "id": "eligible-multipliers",
+      "lean_fragment": "exact S.filter fun s => ∃ m : ℤ, s * x = m • r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $\\mathcal{K}_r^S(x)$ to be the nonnegative greatest common divisor of the integers $m$ with $sx=mr$ for some $s\\in S(x)$, with $\\mathcal{K}_r^S(x)=\\infty$ if $S(x)=\\varnothing$. The greatest common divisor of a nonempty collection consisting only of zeros is zero.",
+      "id": "subindex",
+      "lean_fragment": "if (KnutsonFiniteSubindex.eligible r S x).Nonempty then\n    ((KnutsonFiniteSubindex.eligible r S x).gcd fun s => (KnutsonFiniteSubindex.eligibleIndex r s x).natAbs : ℕ)\n  else ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such choice of $R,\\alpha,r$, does there exist a finite subset $S\\subseteq R$ such that $\\mathcal{K}_r(x)=\\mathcal{K}_r^S(x)$ for every $x\\in R$?",
+      "id": "finite-set-equality",
+      "lean_fragment": "∃ S : Finset R, ∀ x : R,\n      (KnutsonFiniteSubindex.knutsonIndex r x : ℕ∞) = KnutsonFiniteSubindex.knutsonSubindex r S x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-26cb065c47deabf035660af9f774c531f5b9961d",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the affirmative answer and the fixed TrureTuring declaration separately supplies its negation.",
+      "credit": "Dylan Johnston, Diego Martín Duro and Dmitriy Rumynin pose the question and prove the reduced case. TrureTuring supplies the refutation for the general statement.",
+      "motivation": "Question 2.5 asks whether a fixed finite set of ring multipliers can recover every element’s Knutson index through a gcd computation.",
+      "statement": "For $x\\in R$, let $\\mathcal{K}_r(x)$ be the nonnegative integer $m$ with $Rx\\cap\\mathbb{Z}r=m\\mathbb{Z}r$. For a finite subset $S\\subseteq R$, put $S(x)=\\{s\\in S:sx\\in\\mathbb{Z}r\\}$. Define $\\mathcal{K}_r^S(x)$ to be the nonnegative greatest common divisor of the integers $m$ with $sx=mr$ for some $s\\in S(x)$, with $\\mathcal{K}_r^S(x)=\\infty$ if $S(x)=\\varnothing$. The greatest common divisor of a nonempty collection consisting only of zeros is zero.\n\nFor every such choice of $R,\\alpha,r$, does there exist a finite subset $S\\subseteq R$ such that $\\mathcal{K}_r(x)=\\mathcal{K}_r^S(x)$ for every $x\\in R$?",
+      "title": "Finite subsets for the Knutson index (Johnston–Martín Duro–Rumynin, Question 2.5)"
+    },
+    "zh": {
+      "contribution": "冻结目标将原问题的肯定回答形式化。固定提交中的 TrureTuring 声明给出该全称命题的否定。",
+      "credit": "Dylan Johnston、Diego Martín Duro 与 Dmitriy Rumynin 提出一般问题并证明约化环情形。TrureTuring 给出一般命题的否证。",
+      "motivation": "第 2.5 问研究能否固定有限个环元素作为乘子，通过对所得整数系数取最大公因数来恢复环中每个元素的 Knutson 指数。",
+      "statement": "对 $x\\in R$，其 Knutson 指数 $\\mathcal{K}_r(x)$ 是满足 $Rx\\cap\\mathbb{Z}r=m\\mathbb{Z}r$ 的非负整数 $m$。给定有限子集 $S\\subseteq R$，令 $S(x)=\\{s\\in S:sx\\in\\mathbb{Z}r\\}$。Knutson $S$-子指数 $\\mathcal{K}_r^S(x)$ 是所有满足 $sx=mr$（其中 $s\\in S(x)$）的整数 $m$ 的非负最大公因数。若 $S(x)=\\varnothing$，规定 $\\mathcal{K}_r^S(x)=\\infty$。非空且全由零组成的集合的最大公因数为零。\n\n对每一组这样的 $R,\\alpha,r$，是否存在一个有限子集 $S\\subseteq R$，使得对所有 $x\\in R$ 都有 $\\mathcal{K}_r(x)=\\mathcal{K}_r^S(x)$？",
+      "title": "Knutson 指数的有限集问题（Johnston、Martín Duro、Rumynin，第 2.5 问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-234735-327F-KnutsonFiniteSubindex",
+  "review_scope": {
+    "boundary_cases": "No positive multiple gives ordinary index zero. Empty eligibility gives subindex infinity. Nonempty eligibility with every coefficient zero gives subindex zero.",
+    "correspondence": {
+      "conclusion": "For each admissible triple, one finite subset of the ring gives equality of the two indices for every element of the same ring.",
+      "correspondence": "The frozen English statement and the Chinese publication fields use the same ring and element domains, finite-set order, integer-multiple conditions and equality as the Lean target.",
+      "definitions": "Definitions 2.1 and 2.2 specify the nonnegative intersection generator and the gcd of eligible integer coefficients, with infinity for empty eligibility.",
+      "hypotheses": "The ring is a finitely generated commutative integer algebra equipped with a unital homomorphism to ℤ and an element regular relative to it.",
+      "reviewer": "site-review-PElH0ye-T2yVVEQ20XuHmGobAcW9WCrsJDo5cztBe9Q",
+      "scope": "This records the general Question 2.5. Proposition 2.6 addresses reduced rings. Questions 4.5 and 4.6 and the global-table recovery question concern finite groups.",
+      "source_statement": "Section 2, Question 2.5 on page 3 of arXiv:2403.18498v6 asks for a finite subset having equal ordinary and subset indices for every element."
+    },
+    "dependencies": "The target imports Mathlib.RingTheory.FiniteType and defines its five mathematical helpers in the frozen file. The pinned TrureTuring import belongs to the solution.",
+    "domains": "The ring carrier is Type in the pinned target, the scalars are ℤ, the ordinary index is in ℕ and the comparison with the subindex is in ℕ∞.",
+    "nonvacuity": "The integer ring with the identity dimension map and regular element one satisfies the hypotheses. The equality at x equal to one rules out an empty witnessing set.",
+    "preparer": "site-publication-26cb065c47deabf035660af9f774c531f5b9961d",
+    "reviewer": "site-review-PElH0ye-T2yVVEQ20XuHmGobAcW9WCrsJDo5cztBe9Q",
+    "source_sha256": "6ada59c9dc48fca6b3c9ab9d5350ce0efb0888f0ca065a26bfd04f88b2192daa",
+    "target_digest": "ec34ef1bc32c77f93ff760baf11a046a7dcf23782f5ece33ee7a04d7c3caf2a2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dylan Johnston",
+      "Diego Martín Duro",
+      "Dmitriy Rumynin"
+    ],
+    "locator": "Section 2, Question 2.5 (p. 3). The hypotheses and Definition 2.1 are on p. 2. Definition 2.2 and the reduced-ring case in Proposition 2.6 are on p. 3.",
+    "path": "README.md",
+    "prior_credit": "Johnston, Martín Duro and Rumynin pose the general question and prove the reduced-ring case in Proposition 2.6. TrureTuring refutes the general statement in D5.S3.HomologicalAlgebra.KnutsonFiniteSubindexRefutation.result at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+    "revision": "26cb065c47deabf035660af9f774c531f5b9961d",
+    "sha256": "6ada59c9dc48fca6b3c9ab9d5350ce0efb0888f0ca065a26bfd04f88b2192daa"
+  },
+  "source_digest": "6ada59c9dc48fca6b3c9ab9d5350ce0efb0888f0ca065a26bfd04f88b2192daa",
+  "sources": {
+    "README.md": {
+      "sha256": "6ada59c9dc48fca6b3c9ab9d5350ce0efb0888f0ca065a26bfd04f88b2192daa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.FiniteType\n\n/-- `r` is regular for the dimension homomorphism `α`: `α(r) ≠ 0` and `x · r = α(x) r` for all `x`. -/\ndef KnutsonFiniteSubindex.IsRegularElement {R : Type*} [CommRing R] (α : R →+* ℤ) (r : R) : Prop :=\n  α r ≠ 0 ∧ ∀ x : R, x * r = α x • r\n\n/-- The Knutson Index `𝒦_r(x)`: the non-negative integer `m` with `Rx ∩ ℤr = mℤr`, that is, the least positive `m`\nwith `m r ∈ Rx`, and `0` when there is none. -/\nnoncomputable def KnutsonFiniteSubindex.knutsonIndex {R : Type*} [CommRing R] (r x : R) : ℕ :=\n  sInf {m : ℕ | 0 < m ∧ ∃ y : R, y * x = (m : ℤ) • r}\n\n/-- `S(x) = {s ∈ S : s · x ∈ ℤr}`. -/\nnoncomputable def KnutsonFiniteSubindex.eligible {R : Type*} [CommRing R] (r : R) (S : Finset R) (x : R) : Finset R := by\n  classical\n  exact S.filter fun s => ∃ m : ℤ, s * x = m • r\n\n/-- The index `m` with `s · x = m r`, for an eligible `s`. -/\nnoncomputable def KnutsonFiniteSubindex.eligibleIndex {R : Type*} [CommRing R] (r s x : R) : ℤ := by\n  classical\n  exact if h : ∃ m : ℤ, s * x = m • r then h.choose else 0\n\n/-- The Knutson `S`-subindex `𝒦_r^S(x) = gcd Ind(x)`, with `Ind(x) = {m : s · x = m r, s ∈ S(x)}`, and `∞` when\n`S(x) = ∅`. -/\nnoncomputable def KnutsonFiniteSubindex.knutsonSubindex {R : Type*} [CommRing R] (r : R) (S : Finset R) (x : R) : ℕ∞ :=\n  if (KnutsonFiniteSubindex.eligible r S x).Nonempty then\n    ((KnutsonFiniteSubindex.eligible r S x).gcd fun s => (KnutsonFiniteSubindex.eligibleIndex r s x).natAbs : ℕ)\n  else ⊤\n\n/-- Question 2.5 in Global Representation Ring and Knutson Index. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type) [CommRing R] [Algebra.FiniteType ℤ R] (α : R →+* ℤ) (r : R),\n    KnutsonFiniteSubindex.IsRegularElement α r →\n    ∃ S : Finset R, ∀ x : R,\n      (KnutsonFiniteSubindex.knutsonIndex r x : ℕ∞) = KnutsonFiniteSubindex.knutsonSubindex r S x\n",
+    "state": "preparing",
+    "target_digest": "ec34ef1bc32c77f93ff760baf11a046a7dcf23782f5ece33ee7a04d7c3caf2a2"
+  },
+  "target_id": "proposition"
+}

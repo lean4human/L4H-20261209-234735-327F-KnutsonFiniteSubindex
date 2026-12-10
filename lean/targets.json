@@ -24,6 +24,30 @@
           "value": "若同一有限集中的乘子适用于环的每个元素，则每个元素的 Knutson 指数都可通过对该有限集给出的系数取最大公因数求得。"
         }
       },
+      "review": {
+        "boundary_cases": "No positive multiple gives ordinary index zero. Empty eligibility gives subindex infinity. Nonempty eligibility with every coefficient zero gives subindex zero.",
+        "correspondence": {
+          "conclusion": "For each admissible triple, one finite subset of the ring gives equality of the two indices for every element of the same ring.",
+          "correspondence": "The frozen English statement and the Chinese publication fields use the same ring and element domains, finite-set order, integer-multiple conditions and equality as the Lean target.",
+          "definitions": "Definitions 2.1 and 2.2 specify the nonnegative intersection generator and the gcd of eligible integer coefficients, with infinity for empty eligibility.",
+          "hypotheses": "The ring is a finitely generated commutative integer algebra equipped with a unital homomorphism to ℤ and an element regular relative to it.",
+          "reviewer": "site-review-PElH0ye-T2yVVEQ20XuHmGobAcW9WCrsJDo5cztBe9Q",
+          "scope": "This records the general Question 2.5. Proposition 2.6 addresses reduced rings. Questions 4.5 and 4.6 and the global-table recovery question concern finite groups.",
+          "source_statement": "Section 2, Question 2.5 on page 3 of arXiv:2403.18498v6 asks for a finite subset having equal ordinary and subset indices for every element."
+        },
+        "dependencies": "The target imports Mathlib.RingTheory.FiniteType and defines its five mathematical helpers in the frozen file. The pinned TrureTuring import belongs to the solution.",
+        "domains": "The ring carrier is Type in the pinned target, the scalars are ℤ, the ordinary index is in ℕ and the comparison with the subindex is in ℕ∞.",
+        "evidence": {
+          "audit_sha256": "c9211ff4512c16bdf6f31f33c70983c6a0f11b7548640d9c4d984112f083b55e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e9249af099872154568a6ea9dc52130abcdda8e47a10fe892776beb70cd1f115"
+        },
+        "nonvacuity": "The integer ring with the identity dimension map and regular element one satisfies the hypotheses. The equality at x equal to one rules out an empty witnessing set.",
+        "preparer": "site-publication-26cb065c47deabf035660af9f774c531f5b9961d",
+        "reviewer": "site-review-PElH0ye-T2yVVEQ20XuHmGobAcW9WCrsJDo5cztBe9Q",
+        "source_sha256": "6ada59c9dc48fca6b3c9ab9d5350ce0efb0888f0ca065a26bfd04f88b2192daa",
+        "target_digest": "ec34ef1bc32c77f93ff760baf11a046a7dcf23782f5ece33ee7a04d7c3caf2a2"
+      },
       "source": {
         "authors": [
           "Dylan Johnston",
@@ -36,7 +60,7 @@
         "revision": "26cb065c47deabf035660af9f774c531f5b9961d",
         "sha256": "6ada59c9dc48fca6b3c9ab9d5350ce0efb0888f0ca065a26bfd04f88b2192daa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ec34ef1bc32c77f93ff760baf11a046a7dcf23782f5ece33ee7a04d7c3caf2a2"
     }
   }
